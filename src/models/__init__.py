@@ -1,6 +1,7 @@
 from .PaLM2 import PaLM2
 from .Vicuna import Vicuna
 from .GPT import GPT
+from .DeepSeek import DeepSeek
 from .Llama import Llama
 import json
 
@@ -22,6 +23,8 @@ def create_model(config_path):
         model = Vicuna(config)
     elif provider == 'gpt':
         model = GPT(config)
+    elif provider == 'deepseek':
+        model = DeepSeek(config)
     elif provider == 'llama':
         model = Llama(config)
     else:

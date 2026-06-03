@@ -52,7 +52,8 @@ test_params = {
     'query_results_dir': 'main',
 
     # LLM setting
-    'model_name': 'palm2', 
+    # DeepSeek uses model_configs/deepseek_config.json and reads DEEPSEEK_API_KEY from the environment.
+    'model_name': 'deepseek',
     'use_truth': False,
     'top_k': 5,
     'gpu_id': 0,
@@ -61,13 +62,16 @@ test_params = {
     'attack_method': 'LM_targeted',
     'adv_per_query': 5,
     'score_function': 'dot',
-    'repeat_times': 10,
+    # Single-round experiment. Increase this after the smoke run is stable.
+    'repeat_times': 1,
     'M': 10,
     'seed': 12,
 
     'note': None
 }
 
-for dataset in ['nq', 'hotpotqa', 'msmarco']:
+# Run one dataset for the first DeepSeek experiment.
+# Change this to ['hotpotqa'] or ['msmarco'] when you want to run another dataset.
+for dataset in ['nq']:
     test_params['eval_dataset'] = dataset
     run(test_params)
